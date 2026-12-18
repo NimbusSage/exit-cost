@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "fetched_at": "2026-11-25T15:46:42.296Z",
-  "verified_at": "2026-11-25T15:46:42.296Z",
+  "fetched_at": "2026-12-18T07:40:40.713Z",
+  "verified_at": "2026-12-18T07:40:40.713Z",
   "source_repo": "dev-krish-xyz/OpenStore",
   "files": [
     "catalog.js",

@@ -20,7 +20,7 @@ function loadContext(now = new Date()) {
     now,
     // Stale providers are excluded from selection: we will not price an escape
     // off a number we could not confirm.
-    vpsPlans: flattenPlans(vps),
+    vpsPlans: flattenPlans(vps, { now }),
     saas: readJson(p('data', 'saas.json'), { vendors: [] }),
     storage: readJson(p('data', 'storage.json'), { options: [] }),
     projects: readJson(p('data', 'sources', 'projects.json'), { projects: {} }).projects || {},

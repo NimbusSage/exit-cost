@@ -61,14 +61,27 @@ async function main() {
       .map((e) => e?.alternative?.repo)
       .filter(Boolean))];
     log(`\n[projects] checking ${repos.length} repositories`);
+    const previous = readJson(PROJECTS_FILE);
     const res = await collectRepos(repos);
-    if (!dry) writeJson(PROJECTS_FILE, res);
-    run.steps.projects = { checked: repos.length, ok: Object.keys(res.projects).length, errors: res.errors, authenticated: res.authenticated };
-    for (const [name, pr] of Object.entries(res.projects)) {
+    // Same fail-safe as every other collector: a transient GitHub failure must
+    // not erase a project and silently pull its comparison. Keep the last known
+    // entry and its verified_at; age will retire it if failures persist.
+    const projects = {};
+    for (const name of repos) {
+      if (res.projects[name]) projects[name] = res.projects[name];
+      else if (previous?.projects?.[name]) projects[name] = previous.projects[name];
+    }
+    const merged = { ...res, projects };
+    if (!dry) writeJson(PROJECTS_FILE, merged);
+    run.steps.projects = { checked: repos.length, ok: Object.keys(projects).length, errors: res.errors, authenticated: res.authenticated };
+    for (const [name, pr] of Object.entries(projects)) {
       const flag = pr.recommended ? 'ok    ' : 'BLOCK ';
       log(`  ${flag}  ${name.padEnd(30)} ${String(pr.stars).padStart(7)}*  ${pr.health}`);
     }
-    for (const e of res.errors) log(`  ERROR   ${e.repo}: ${e.error}`);
+    for (const e of res.errors) {
+      const kept = previous?.projects?.[e.repo];
+      log(`  ERROR   ${e.repo}: ${e.error}${kept ? ` (keeping data from ${kept.verified_at})` : ''}`);
+    }
   }
 
   // ---- 3. Managed self-hosting --------------------------------------------
