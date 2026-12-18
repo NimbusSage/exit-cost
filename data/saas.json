@@ -1019,7 +1019,7 @@
           "check": {
             "agreement": "unverifiable",
             "at": "2026-12-18",
-            "reason": "the stored price appears, but so do unrelated figures (9, 27, 90, 18, 10) — a human should look"
+            "reason": "the stored price appears, but so do unrelated figures (27, 90, 18, 12, 10) — a human should look"
           }
         },
         {
