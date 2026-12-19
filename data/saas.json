@@ -18,13 +18,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Plus $10 per member / month",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -37,13 +37,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Business Recommended $20 per member / month",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -57,7 +57,7 @@
           "USD8"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -83,13 +83,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "our Team plan is available for $20/user/month when billed annually",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -102,13 +102,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Business is available at $45/user/month when billed annually",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -120,7 +120,7 @@
           "USD45"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -146,14 +146,14 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Professional Starting from $19.99 /month",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "caveat": "Entry tier. Zapier prices by task volume, so the real bill rises with usage; this is the floor, not the typical spend.",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -166,14 +166,14 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Team Starting from $69 /month",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "caveat": "Entry tier; rises with task volume.",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -186,7 +186,7 @@
           "USD69"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -212,14 +212,14 @@
           "currency": "USD",
           "billed": "monthly",
           "quote": "Essentials $ 35 / month ... Up to 500 monthly active users",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "caveat": "Priced at up to 500 monthly active users. Cost scales with MAU, so this is the entry price for a small user base.",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -232,14 +232,14 @@
           "currency": "USD",
           "billed": "monthly",
           "quote": "Professional $ 240 / month ... Up to 500 monthly active users",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "caveat": "Priced at up to 500 monthly active users.",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -253,7 +253,7 @@
           "USD5000"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -279,13 +279,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Standard ... $10 /seat/mo",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -304,7 +304,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (5000) — a human should look"
           }
         }
@@ -320,7 +320,7 @@
           "USD5000"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -350,7 +350,7 @@
           "verified_by": "human",
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (107.88, 10.99, 131.88, 7.99, 95.88) — a human should look"
           },
           "last_auto_confirmed_at": "2026-11-25",
@@ -371,7 +371,7 @@
           "caveat": "Flat price covering up to 10 members.",
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (2.49, 299.4, 29.95, 359.4, 21.95, 263.4) — a human should look"
           },
           "needs_reverification": false
@@ -399,7 +399,7 @@
           "USD8.99"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -424,13 +424,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Standard ... $ 30 /user/month Annual ... This is an annual commitment of $360.",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           },
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false
         }
       ],
@@ -448,7 +448,7 @@
           "USD540"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -479,8 +479,8 @@
           "caveat": "$20 per developer seat per month, which includes $20 of usage credit. Bandwidth and compute above that credit are billed on top, so real bills commonly exceed the seat price.",
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
-            "reason": "the stored price appears, but so do unrelated figures (200) — a human should look"
+            "at": "2026-12-19",
+            "reason": "the stored price appears, but so do unrelated figures (10, 25, 200) — a human should look"
           },
           "extraction_note": "Vercel's headline reads '$20 /mo.' and does not say it is per developer seat; the seats table further down does. The per-seat nature is verified by hand, so the nightly check compares the amount and period only.",
           "check_ignores": [
@@ -491,8 +491,8 @@
         }
       ],
       "fingerprint": {
-        "hash": "4fd990ea0e4fa2d3",
-        "token_count": 31,
+        "hash": "a1175f3ef48e0369",
+        "token_count": 33,
         "tokens": [
           "USD0",
           "USD0.01",
@@ -518,16 +518,18 @@
           "USD2",
           "USD20",
           "USD200",
+          "USD25",
           "USD250",
           "USD3",
           "USD300",
           "USD350",
           "USD4",
           "USD4.5",
+          "USD5",
           "USD50"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -552,14 +554,14 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Starter /year /month $9 /month ... Up to 10k monthly pageviews",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "caveat": "Priced at up to 10k monthly pageviews; scales with traffic.",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -572,13 +574,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Business /year /month $19 /month ... Up to 10 sites",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -591,7 +593,7 @@
           "USD9"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -621,7 +623,7 @@
           "verified_by": "human",
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "4 different prices near the plan name"
           },
           "last_auto_confirmed_at": "2026-10-14",
@@ -641,7 +643,7 @@
           "verified_by": "human",
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (96, 10) — a human should look"
           },
           "last_auto_confirmed_at": "2026-10-26",
@@ -664,7 +666,7 @@
           "USD960"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -689,13 +691,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Starter For small teams collaborating regularly with unlimited boards $ 8 /month per member, billed yearly",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         },
         {
@@ -708,13 +710,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Business For growing organizations and consultants to streamline workflows with AI $ 20 /month per member, billed yearly",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -727,7 +729,7 @@
           "USD8"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -753,13 +755,13 @@
           "currency": "USD",
           "billed": "annual",
           "quote": "Startups $19 /agent/month billed annually",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           },
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false
         }
       ],
@@ -774,7 +776,7 @@
           "USD99"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -807,7 +809,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (8.75, 4.38) — a human should look"
           }
         },
@@ -827,7 +829,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (18, 9) — a human should look"
           }
         }
@@ -845,7 +847,7 @@
           "USD9"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -877,7 +879,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (13.49) — a human should look"
           }
         },
@@ -897,7 +899,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (30.49) — a human should look"
           }
         }
@@ -915,7 +917,7 @@
           "USD30.49"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -949,7 +951,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (1) — a human should look"
           }
         },
@@ -963,13 +965,13 @@
           "currency": "EUR",
           "billed": "monthly",
           "quote": "Professional €10.95 per user per month 25 minimum users",
-          "verified_at": "2026-12-18",
+          "verified_at": "2026-12-19",
           "verified_by": "human",
-          "last_auto_confirmed_at": "2026-12-18",
+          "last_auto_confirmed_at": "2026-12-19",
           "needs_reverification": false,
           "check": {
             "agreement": "match",
-            "at": "2026-12-18"
+            "at": "2026-12-19"
           }
         }
       ],
@@ -984,7 +986,7 @@
           "EUR5.95"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -1018,7 +1020,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (27, 90, 18, 12, 10) — a human should look"
           }
         },
@@ -1038,7 +1040,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "the stored price appears, but so do unrelated figures (45, 20, 135, 60, 190, 220, 41, 28, 30) — a human should look"
           }
         }
@@ -1074,7 +1076,7 @@
           "USD93"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
@@ -1108,7 +1110,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "3 different prices near the plan name"
           }
         },
@@ -1128,7 +1130,7 @@
           "needs_reverification": false,
           "check": {
             "agreement": "unverifiable",
-            "at": "2026-12-18",
+            "at": "2026-12-19",
             "reason": "3 different prices near the plan name"
           }
         }
@@ -1147,7 +1149,7 @@
           "USD90"
         ]
       },
-      "last_checked_at": "2026-12-18",
+      "last_checked_at": "2026-12-19",
       "last_check_ok": true,
       "last_check_reason": null,
       "page_plan_names": [
