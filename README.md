@@ -1,9 +1,5 @@
 # Exit Cost
 
-> Owner: what still needs you is in [SETUP.md](SETUP.md).
-> Picking this up cold as an agent? Read [HANDOFF.md](HANDOFF.md) first — state, the rules
-> that are not obvious from the code, and the traps that have already cost time.
-
 **What it really costs to leave a SaaS subscription — including your own time.**
 
 [nimbussage.github.io/exit-cost](https://nimbussage.github.io/exit-cost/) · [open data](https://nimbussage.github.io/exit-cost/data/) · [method](https://nimbussage.github.io/exit-cost/method/)
@@ -74,7 +70,7 @@ pipeline/compute/       tco.js is the arithmetic; linear.js is the same closed f
 pipeline/render/        produces the page models everything else renders
 site/                   zero-dependency static generator
 kits/                   Exit Kits — deployable stacks with a verified restore drill
-ops/                    scheduled jobs, the weekly report, preflight, audit
+ops/                    scheduled jobs, preflight, audit
 ```
 
 ```sh
