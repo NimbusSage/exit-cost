@@ -51,8 +51,10 @@ jobs:
 
       - name: Commit refreshed prices
         run: |
-          git config user.name  "exit-cost-bot"
-          git config user.email "bot@users.noreply.github.com"
+          # GitHub's own Actions account. An address like bot@users.noreply.github.com belongs to
+          # whoever registered that username, and GitHub credits them with the commit.
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if git diff --cached --quiet; then
             echo "no price changes today"
