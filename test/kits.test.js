@@ -212,7 +212,10 @@ test('each kit points at a comparison whose verdict is not "stay"', () => {
   // would be incoherent.
   const fs2 = require('node:fs');
   for (const s of specs) {
-    const e = JSON.parse(fs2.readFileSync(path.join(ROOT, 'data', 'build', 'escapes', `${s.escape}.json`), 'utf8'));
+    const file = path.join(ROOT, 'data', 'build', 'escapes', `${s.escape}.json`);
+    // The build leaves a comparison out while its price is too old to publish.
+    if (!fs2.existsSync(file)) continue;
+    const e = JSON.parse(fs2.readFileSync(file, 'utf8'));
     assert.notEqual(e.result.verdict, 'stay',
       `${s.id}: kit exists for ${s.escape}, which our own arithmetic says not to do`);
   }

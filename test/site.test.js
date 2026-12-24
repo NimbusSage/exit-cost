@@ -260,7 +260,10 @@ test('section headings are real headings, not styled paragraphs', () => {
 test('the dataset ships in both formats, with provenance and assumptions', () => {
   const read = buildWith('https://exitcost.dev');
   const ds = JSON.parse(read('api/dataset.json'));
-  assert.ok(ds.count >= 30);
+  // Not a fixed number: a comparison whose price is too old is left out of the build.
+  const built = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'build', 'index.json'), 'utf8'));
+  assert.ok(ds.count > 0);
+  assert.equal(ds.count, built.counts.published);
   assert.equal(ds.escapes.length, ds.count);
   assert.match(ds.licence, /CC BY 4\.0/);
   assert.ok(ds.assumptions.horizon_months && ds.assumptions.hourly_rate_usd);
@@ -299,7 +302,7 @@ test('every subscription gets a page gathering all its alternatives', () => {
   const read = buildWith('https://exitcost.dev');
   const index = JSON.parse(read('api/index.json'));
   const vendors = [...new Set(index.escapes.map((e) => e.incumbent))];
-  assert.ok(vendors.length >= 10);
+  assert.ok(vendors.length > 0);
   for (const v of vendors) {
     const slug = v.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const file = path.join(DIST, 'vs', slug, 'index.html');
