@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-26T07:18:29.647Z",
+  "fetched_at": "2026-12-26T11:46:39.711Z",
   "projects": {
     "passbolt/passbolt_api": {
       "full_name": "passbolt/passbolt_api",
       "url": "https://github.com/passbolt/passbolt_api",
       "homepage": "https://passbolt.com",
       "description": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
-      "stars": 6291,
+      "stars": 6292,
       "forks": 417,
       "open_issues": 27,
       "license": "AGPL-3.0",
@@ -21,15 +21,15 @@
       "days_since_release": 16,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:11.050Z"
+      "verified_at": "2026-12-26T11:46:21.538Z"
     },
     "dani-garcia/vaultwarden": {
       "full_name": "dani-garcia/vaultwarden",
       "url": "https://github.com/dani-garcia/vaultwarden",
       "homepage": null,
       "description": "Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs",
-      "stars": 73314,
-      "forks": 3696,
+      "stars": 73324,
+      "forks": 3697,
       "open_issues": 59,
       "license": "AGPL-3.0",
       "archived": false,
@@ -40,18 +40,18 @@
         "published_at": "2026-12-20T21:12:48Z",
         "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0"
       },
-      "days_since_release": 5,
+      "days_since_release": 6,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:11.631Z"
+      "verified_at": "2026-12-26T11:46:22.083Z"
     },
     "baserow/baserow": {
       "full_name": "baserow/baserow",
       "url": "https://github.com/baserow/baserow",
       "homepage": "https://baserow.io",
       "description": "Build databases, automations, apps & agents with AI — no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.",
-      "stars": 6602,
-      "forks": 816,
+      "stars": 6603,
+      "forks": 815,
       "open_issues": 1240,
       "license": null,
       "archived": false,
@@ -62,10 +62,10 @@
         "published_at": "2026-12-17T20:36:12Z",
         "url": "https://github.com/baserow/baserow/releases/tag/3.0.2"
       },
-      "days_since_release": 8,
+      "days_since_release": 9,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:12.084Z"
+      "verified_at": "2026-12-26T11:46:22.603Z"
     },
     "nocodb/nocodb": {
       "full_name": "nocodb/nocodb",
@@ -73,11 +73,11 @@
       "homepage": "https://nocodb.com",
       "description": "🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative",
       "stars": 65837,
-      "forks": 5185,
-      "open_issues": 270,
+      "forks": 5189,
+      "open_issues": 214,
       "license": null,
       "archived": false,
-      "pushed_at": "2026-12-26T07:15:15Z",
+      "pushed_at": "2026-12-26T10:49:36Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "2026.12.0",
@@ -87,7 +87,7 @@
       "days_since_release": 8,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:12.613Z"
+      "verified_at": "2026-12-26T11:46:23.114Z"
     },
     "teableio/teable": {
       "full_name": "teableio/teable",
@@ -95,7 +95,7 @@
       "homepage": "https://teable.ai",
       "description": "✨ AI Spreadsheet for Business",
       "stars": 22132,
-      "forks": 1375,
+      "forks": 1374,
       "open_issues": 87,
       "license": null,
       "archived": false,
@@ -109,19 +109,19 @@
       "days_since_release": 2,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:13.313Z"
+      "verified_at": "2026-12-26T11:46:23.689Z"
     },
     "opf/openproject": {
       "full_name": "opf/openproject",
       "url": "https://github.com/opf/openproject",
       "homepage": "https://www.openproject.org",
       "description": "OpenProject is the leading open source project management software for product, project and portfolio management. A powerful Jira alternative with agile planning, issue tracking, roadmaps, Gantt charts, time tracking, collaboration features, and more. Available on premises or in the cloud. ⭐ Star us on GitHub",
-      "stars": 18591,
+      "stars": 18595,
       "forks": 4011,
       "open_issues": 381,
       "license": "GPL-3.0",
       "archived": false,
-      "pushed_at": "2026-12-26T04:48:39Z",
+      "pushed_at": "2026-12-26T08:32:30Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "v18.0.3",
@@ -131,15 +131,15 @@
       "days_since_release": 5,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:13.837Z"
+      "verified_at": "2026-12-26T11:46:24.218Z"
     },
     "makeplane/plane": {
       "full_name": "makeplane/plane",
       "url": "https://github.com/makeplane/plane",
       "homepage": "http://plane.so",
       "description": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
-      "stars": 64692,
-      "forks": 6819,
+      "stars": 64698,
+      "forks": 6823,
       "open_issues": 1445,
       "license": "AGPL-3.0",
       "archived": false,
@@ -150,18 +150,18 @@
         "published_at": "2026-12-21T22:42:16Z",
         "url": "https://github.com/makeplane/plane/releases/tag/v1.5.3"
       },
-      "days_since_release": 4,
+      "days_since_release": 5,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:14.419Z"
+      "verified_at": "2026-12-26T11:46:24.707Z"
     },
     "keycloak/keycloak": {
       "full_name": "keycloak/keycloak",
       "url": "https://github.com/keycloak/keycloak",
       "homepage": "https://www.keycloak.org",
       "description": "Open Source Identity and Access Management For Modern Applications and Services",
-      "stars": 38752,
-      "forks": 9435,
+      "stars": 38754,
+      "forks": 9434,
       "open_issues": 3866,
       "license": "Apache-2.0",
       "archived": false,
@@ -175,16 +175,16 @@
       "days_since_release": 5,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:14.961Z"
+      "verified_at": "2026-12-26T11:46:25.225Z"
     },
     "zitadel/zitadel": {
       "full_name": "zitadel/zitadel",
       "url": "https://github.com/zitadel/zitadel",
       "homepage": "https://zitadel.com",
       "description": "ZITADEL - Identity infrastructure, simplified for you.",
-      "stars": 15915,
-      "forks": 1519,
-      "open_issues": 1101,
+      "stars": 15917,
+      "forks": 1520,
+      "open_issues": 1102,
       "license": "AGPL-3.0",
       "archived": false,
       "pushed_at": "2026-12-23T18:58:18Z",
@@ -197,16 +197,16 @@
       "days_since_release": 4,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:15.469Z"
+      "verified_at": "2026-12-26T11:46:25.724Z"
     },
     "calcom/cal.com": {
       "full_name": "calcom/cal.diy",
       "url": "https://github.com/calcom/cal.diy",
       "homepage": "https://cal.diy",
       "description": "Scheduling infrastructure for absolutely everyone.",
-      "stars": 51099,
-      "forks": 16012,
-      "open_issues": 1777,
+      "stars": 51101,
+      "forks": 16015,
+      "open_issues": 1779,
       "license": "MIT",
       "archived": false,
       "pushed_at": "2026-12-25T12:21:41Z",
@@ -219,7 +219,7 @@
       "days_since_release": 299,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:16.034Z"
+      "verified_at": "2026-12-26T11:46:26.259Z"
     },
     "alextselegidis/easyappointments": {
       "full_name": "alextselegidis/easyappointments",
@@ -241,15 +241,15 @@
       "days_since_release": 68,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:16.934Z"
+      "verified_at": "2026-12-26T11:46:27.152Z"
     },
     "chatwoot/chatwoot": {
       "full_name": "chatwoot/chatwoot",
       "url": "https://github.com/chatwoot/chatwoot",
       "homepage": "https://www.chatwoot.com/help-center",
       "description": "Open-source live-chat, email support, omni-channel desk. An alternative to Intercom, Zendesk, Salesforce Service Cloud etc. 🔥💬",
-      "stars": 41939,
-      "forks": 10247,
+      "stars": 41950,
+      "forks": 10249,
       "open_issues": 1739,
       "license": null,
       "archived": false,
@@ -263,15 +263,15 @@
       "days_since_release": 9,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:17.403Z"
+      "verified_at": "2026-12-26T11:46:27.710Z"
     },
     "documenso/documenso": {
       "full_name": "documenso/documenso",
       "url": "https://github.com/documenso/documenso",
       "homepage": "https://documenso.com",
       "description": "The Open Source DocuSign Alternative.",
-      "stars": 16189,
-      "forks": 3652,
+      "stars": 16191,
+      "forks": 3653,
       "open_issues": 286,
       "license": "AGPL-3.0",
       "archived": false,
@@ -282,19 +282,19 @@
         "published_at": "2026-12-14T21:52:43Z",
         "url": "https://github.com/documenso/documenso/releases/tag/v2.23.1"
       },
-      "days_since_release": 11,
+      "days_since_release": 12,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:18.033Z"
+      "verified_at": "2026-12-26T11:46:28.235Z"
     },
     "docusealco/docuseal": {
       "full_name": "docusealco/docuseal",
       "url": "https://github.com/docusealco/docuseal",
       "homepage": "https://www.docuseal.com",
       "description": "Open source DocuSign alternative. Create, fill, and sign digital documents ✍️",
-      "stars": 19410,
-      "forks": 2029,
-      "open_issues": 136,
+      "stars": 19412,
+      "forks": 2030,
+      "open_issues": 137,
       "license": "AGPL-3.0",
       "archived": false,
       "pushed_at": "2026-12-21T11:09:38Z",
@@ -307,14 +307,14 @@
       "days_since_release": 5,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:18.494Z"
+      "verified_at": "2026-12-26T11:46:28.658Z"
     },
     "OpenSignLabs/OpenSign": {
       "full_name": "OpenSignLabs/OpenSign",
       "url": "https://github.com/OpenSignLabs/OpenSign",
       "homepage": "https://www.opensignlabs.com",
       "description": "🔥 The free & Open Source DocuSign alternative",
-      "stars": 7472,
+      "stars": 7474,
       "forks": 888,
       "open_issues": 206,
       "license": null,
@@ -329,19 +329,19 @@
       "days_since_release": 5,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:19.009Z"
+      "verified_at": "2026-12-26T11:46:29.121Z"
     },
     "penpot/penpot": {
       "full_name": "penpot/penpot",
       "url": "https://github.com/penpot/penpot",
       "homepage": "https://penpot.app",
       "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
-      "stars": 63775,
-      "forks": 4598,
-      "open_issues": 906,
+      "stars": 63781,
+      "forks": 4600,
+      "open_issues": 909,
       "license": "MPL-2.0",
       "archived": false,
-      "pushed_at": "2026-12-26T00:05:32Z",
+      "pushed_at": "2026-12-26T08:53:04Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "2.20.0",
@@ -351,37 +351,37 @@
       "days_since_release": 17,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:19.511Z"
+      "verified_at": "2026-12-26T11:46:29.585Z"
     },
     "jgraph/drawio": {
       "full_name": "jgraph/drawio",
       "url": "https://github.com/jgraph/drawio",
       "homepage": "https://www.drawio.com",
       "description": "draw.io is a JavaScript, client-side editor for general diagramming.",
-      "stars": 10037,
-      "forks": 1457,
+      "stars": 10040,
+      "forks": 1456,
       "open_issues": 25,
       "license": "Apache-2.0",
       "archived": false,
       "pushed_at": "2026-12-23T22:30:39Z",
-      "days_since_push": 2,
+      "days_since_push": 3,
       "latest_release": {
         "tag": "v33.0.9",
         "published_at": "2026-12-23T22:30:49Z",
         "url": "https://github.com/jgraph/drawio/releases/tag/v33.0.9"
       },
-      "days_since_release": 2,
+      "days_since_release": 3,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:19.997Z"
+      "verified_at": "2026-12-26T11:46:30.097Z"
     },
     "excalidraw/excalidraw": {
       "full_name": "excalidraw/excalidraw",
       "url": "https://github.com/excalidraw/excalidraw",
       "homepage": "https://excalidraw.com",
       "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
-      "stars": 138089,
-      "forks": 16758,
+      "stars": 138098,
+      "forks": 16762,
       "open_issues": 3942,
       "license": "MIT",
       "archived": false,
@@ -395,19 +395,19 @@
       "days_since_release": 249,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:20.553Z"
+      "verified_at": "2026-12-26T11:46:30.601Z"
     },
     "toeverything/AFFiNE": {
       "full_name": "toeverything/AFFiNE",
       "url": "https://github.com/toeverything/AFFiNE",
       "homepage": "https://affine.pro",
       "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. ",
-      "stars": 83323,
-      "forks": 6026,
+      "stars": 83326,
+      "forks": 6025,
       "open_issues": 676,
       "license": null,
       "archived": false,
-      "pushed_at": "2026-12-25T22:57:50Z",
+      "pushed_at": "2026-12-26T10:06:48Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "v0.27.4",
@@ -417,16 +417,16 @@
       "days_since_release": 130,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:21.038Z"
+      "verified_at": "2026-12-26T11:46:31.086Z"
     },
     "AppFlowy-IO/AppFlowy": {
       "full_name": "AppFlowy-IO/AppFlowy",
       "url": "https://github.com/AppFlowy-IO/AppFlowy",
       "homepage": "https://appflowy.com",
       "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
-      "stars": 80918,
-      "forks": 6534,
-      "open_issues": 816,
+      "stars": 80925,
+      "forks": 6536,
+      "open_issues": 817,
       "license": "AGPL-3.0",
       "archived": false,
       "pushed_at": "2026-12-23T00:41:54Z",
@@ -439,15 +439,15 @@
       "days_since_release": 3,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:21.654Z"
+      "verified_at": "2026-12-26T11:46:31.612Z"
     },
     "docmost/docmost": {
       "full_name": "docmost/docmost",
       "url": "https://github.com/docmost/docmost",
       "homepage": "https://docmost.com",
       "description": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
-      "stars": 22744,
-      "forks": 1760,
+      "stars": 22746,
+      "forks": 1762,
       "open_issues": 218,
       "license": "AGPL-3.0",
       "archived": false,
@@ -461,15 +461,15 @@
       "days_since_release": 7,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:22.148Z"
+      "verified_at": "2026-12-26T11:46:32.137Z"
     },
     "outline/outline": {
       "full_name": "outline/outline",
       "url": "https://github.com/outline/outline",
       "homepage": "https://www.getoutline.com",
       "description": "The fastest knowledge base for growing teams. Beautiful, realtime collaborative, feature packed, and markdown compatible.",
-      "stars": 41689,
-      "forks": 3742,
+      "stars": 41690,
+      "forks": 3743,
       "open_issues": 62,
       "license": null,
       "archived": false,
@@ -483,19 +483,19 @@
       "days_since_release": 4,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:22.593Z"
+      "verified_at": "2026-12-26T11:46:32.637Z"
     },
     "siyuan-note/siyuan": {
       "full_name": "siyuan-note/siyuan",
       "url": "https://github.com/siyuan-note/siyuan",
       "homepage": "https://b3log.org/siyuan",
       "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
-      "stars": 47842,
-      "forks": 3181,
-      "open_issues": 9,
+      "stars": 47844,
+      "forks": 3183,
+      "open_issues": 7,
       "license": "AGPL-3.0",
       "archived": false,
-      "pushed_at": "2026-12-26T07:12:28Z",
+      "pushed_at": "2026-12-26T11:14:53Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "v3.9.1",
@@ -505,14 +505,14 @@
       "days_since_release": 2,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:23.055Z"
+      "verified_at": "2026-12-26T11:46:33.145Z"
     },
     "plausible/analytics": {
       "full_name": "plausible/analytics",
       "url": "https://github.com/plausible/analytics",
       "homepage": "https://plausible.io",
       "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
-      "stars": 30228,
+      "stars": 30230,
       "forks": 1988,
       "open_issues": 60,
       "license": "AGPL-3.0",
@@ -527,15 +527,15 @@
       "days_since_release": 33,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:23.525Z"
+      "verified_at": "2026-12-26T11:46:33.608Z"
     },
     "matomo-org/matomo": {
       "full_name": "matomo-org/matomo",
       "url": "https://github.com/matomo-org/matomo",
       "homepage": "https://matomo.org/",
       "description": "Empowering People Ethically 🚀 — Matomo is hiring! Join us → https://matomo.org/jobs Matomo is the leading open-source alternative to Google Analytics, giving you complete control and built-in privacy. Easily collect, visualise, and analyse data from websites & apps. Star us on GitHub ⭐️  – Pull Requests welcome! ",
-      "stars": 22125,
-      "forks": 2956,
+      "stars": 22127,
+      "forks": 2957,
       "open_issues": 2402,
       "license": "GPL-3.0",
       "archived": false,
@@ -549,15 +549,15 @@
       "days_since_release": 10,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:24.059Z"
+      "verified_at": "2026-12-26T11:46:34.055Z"
     },
     "umami-software/umami": {
       "full_name": "umami-software/umami",
       "url": "https://github.com/umami-software/umami",
       "homepage": "https://umami.is",
       "description": "Umami is a privacy-first web and product analytics platform. Traffic, campaigns, behavior, conversions, and revenue in one place. No cookies, no surveillance, self-hosted or in the cloud.",
-      "stars": 41044,
-      "forks": 8923,
+      "stars": 41048,
+      "forks": 8927,
       "open_issues": 203,
       "license": "MIT",
       "archived": false,
@@ -568,19 +568,19 @@
         "published_at": "2026-12-02T23:12:08Z",
         "url": "https://github.com/umami-software/umami/releases/tag/v3.5.1"
       },
-      "days_since_release": 23,
+      "days_since_release": 24,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:24.622Z"
+      "verified_at": "2026-12-26T11:46:34.637Z"
     },
     "RocketChat/Rocket.Chat": {
       "full_name": "RocketChat/Rocket.Chat",
       "url": "https://github.com/RocketChat/Rocket.Chat",
       "homepage": "https://rocketchat.com",
       "description": "Open-source, secure collaboration for defense and government.",
-      "stars": 46837,
+      "stars": 46849,
       "forks": 14376,
-      "open_issues": 4772,
+      "open_issues": 4776,
       "license": null,
       "archived": false,
       "pushed_at": "2026-12-25T07:02:30Z",
@@ -593,16 +593,16 @@
       "days_since_release": 4,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:25.096Z"
+      "verified_at": "2026-12-26T11:46:35.127Z"
     },
     "zulip/zulip": {
       "full_name": "zulip/zulip",
       "url": "https://github.com/zulip/zulip",
       "homepage": "https://zulip.com",
       "description": "Zulip server and web application. Open-source team chat that helps teams stay productive and focused.",
-      "stars": 26557,
-      "forks": 10989,
-      "open_issues": 2098,
+      "stars": 26558,
+      "forks": 10994,
+      "open_issues": 2100,
       "license": "Apache-2.0",
       "archived": false,
       "pushed_at": "2026-12-25T09:29:43Z",
@@ -615,14 +615,14 @@
       "days_since_release": 15,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:25.585Z"
+      "verified_at": "2026-12-26T11:46:35.577Z"
     },
     "go-vikunja/vikunja": {
       "full_name": "go-vikunja/vikunja",
       "url": "https://github.com/go-vikunja/vikunja",
       "homepage": "https://vikunja.io",
       "description": "The task manager you actually own.",
-      "stars": 6482,
+      "stars": 6484,
       "forks": 952,
       "open_issues": 353,
       "license": "AGPL-3.0",
@@ -637,7 +637,7 @@
       "days_since_release": 8,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:26.114Z"
+      "verified_at": "2026-12-26T11:46:36.079Z"
     },
     "caprover/caprover": {
       "full_name": "caprover/caprover",
@@ -659,19 +659,19 @@
       "days_since_release": 14,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:26.646Z"
+      "verified_at": "2026-12-26T11:46:36.580Z"
     },
     "coollabsio/coolify": {
       "full_name": "coollabsio/coolify",
       "url": "https://github.com/coollabsio/coolify",
       "homepage": "https://coolify.io",
       "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
-      "stars": 68685,
+      "stars": 68686,
       "forks": 6335,
-      "open_issues": 40,
+      "open_issues": 43,
       "license": "Apache-2.0",
       "archived": false,
-      "pushed_at": "2026-12-25T23:34:45Z",
+      "pushed_at": "2026-12-26T11:25:56Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "v4.7.13",
@@ -681,41 +681,41 @@
       "days_since_release": 7,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:27.164Z"
+      "verified_at": "2026-12-26T11:46:37.081Z"
     },
     "Dokploy/dokploy": {
       "full_name": "Dokploy/dokploy",
       "url": "https://github.com/Dokploy/dokploy",
       "homepage": "https://dokploy.com/",
       "description": "Open Source Alternative to Vercel, Netlify and Heroku.",
-      "stars": 39209,
-      "forks": 3293,
-      "open_issues": 689,
+      "stars": 39207,
+      "forks": 3296,
+      "open_issues": 692,
       "license": null,
       "archived": false,
       "pushed_at": "2026-12-25T20:02:10Z",
-      "days_since_push": 0,
+      "days_since_push": 1,
       "latest_release": {
         "tag": "v0.32.0",
         "published_at": "2026-12-24T19:56:23Z",
         "url": "https://github.com/Dokploy/dokploy/releases/tag/v0.32.0"
       },
-      "days_since_release": 1,
+      "days_since_release": 2,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:27.633Z"
+      "verified_at": "2026-12-26T11:46:37.615Z"
     },
     "activepieces/activepieces": {
       "full_name": "activepieces/activepieces",
       "url": "https://github.com/activepieces/activepieces",
       "homepage": "https://www.activepieces.com",
       "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
-      "stars": 26312,
-      "forks": 4750,
-      "open_issues": 1044,
+      "stars": 26314,
+      "forks": 4751,
+      "open_issues": 1046,
       "license": null,
       "archived": false,
-      "pushed_at": "2026-12-26T06:43:27Z",
+      "pushed_at": "2026-12-26T11:10:01Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "0.95.0",
@@ -725,19 +725,19 @@
       "days_since_release": 12,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:28.184Z"
+      "verified_at": "2026-12-26T11:46:38.097Z"
     },
     "n8n-io/n8n": {
       "full_name": "n8n-io/n8n",
       "url": "https://github.com/n8n-io/n8n",
       "homepage": "https://n8n.io",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-      "stars": 215572,
-      "forks": 62001,
+      "stars": 215600,
+      "forks": 62003,
       "open_issues": 1177,
       "license": null,
       "archived": false,
-      "pushed_at": "2026-12-26T02:36:33Z",
+      "pushed_at": "2026-12-26T11:06:54Z",
       "days_since_push": 0,
       "latest_release": {
         "tag": "n8n@3.7.6",
@@ -747,29 +747,29 @@
       "days_since_release": 2,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:28.625Z"
+      "verified_at": "2026-12-26T11:46:38.656Z"
     },
     "windmill-labs/windmill": {
       "full_name": "windmill-labs/windmill",
       "url": "https://github.com/windmill-labs/windmill",
       "homepage": "https://windmill.dev",
       "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n.",
-      "stars": 19263,
-      "forks": 1215,
-      "open_issues": 895,
+      "stars": 19264,
+      "forks": 1216,
+      "open_issues": 893,
       "license": null,
       "archived": false,
-      "pushed_at": "2026-12-26T00:02:30Z",
+      "pushed_at": "2026-12-26T11:24:14Z",
       "days_since_push": 0,
       "latest_release": {
-        "tag": "v1.921.1",
-        "published_at": "2026-12-25T15:33:02Z",
-        "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.1"
+        "tag": "v1.921.2",
+        "published_at": "2026-12-26T09:14:20Z",
+        "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.2"
       },
-      "days_since_release": 1,
+      "days_since_release": 0,
       "health": "active",
       "recommended": true,
-      "verified_at": "2026-12-26T07:18:29.093Z"
+      "verified_at": "2026-12-26T11:46:39.188Z"
     }
   },
   "errors": [],
