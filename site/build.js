@@ -12,6 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { readJson, listJson, p } = require('../pipeline/lib/store.js');
 const { repoKey, isUsable } = require('../pipeline/collect/openstore.js');
+const linear = require('../pipeline/compute/linear.js');
 const chart = require('./assets/chart.js');
 
 const DIST = process.env.EXITCOST_DIST || path.join(__dirname, 'dist');
@@ -27,7 +28,7 @@ function loadKits() {
   KITS = readJson(p('data', 'kits.json'), { kits: {} }).kits || {};
 }
 function loadAffiliates() {
-  const d = readJson(p('data', 'affiliates.json'), { programs: [] });
+  const d = readJson(process.env.EXITCOST_AFFILIATES_FILE || p('data', 'affiliates.json'), { programs: [] });
   AFFILIATES = new Map((d.programs || [])
     .filter((a) => a.status === 'active' && a.url)
     .map((a) => [a.provider, a]));
@@ -38,6 +39,8 @@ function providerLink(provider, plainUrl) {
   return a ? { url: a.url, affiliate: true, benefit: a.reader_benefit || null }
            : { url: plainUrl, affiliate: false, benefit: null };
 }
+/** Only a real referral relationship may be labelled sponsored. */
+const relFor = (link) => link.affiliate ? 'sponsored nofollow' : 'nofollow';
 
 /**
  * Deploys land either at a domain root or under a project subpath
@@ -77,6 +80,8 @@ function copyDir(from, to) {
 /* ------------------------------------------------------------------- layout */
 
 function layout({ title, description, canonical, body, jsonld = null, scripts = '' }) {
+  const canonicalUrl = new URL(canonical);
+  const socialImage = `${canonicalUrl.origin}${BASE}/assets/banner-2048x1152.png`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -89,7 +94,11 @@ function layout({ title, description, canonical, body, jsonld = null, scripts = 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:site_name" content="${SITE_NAME}">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(socialImage)}">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(socialImage)}">
 <link rel="stylesheet" href="${u('/assets/style.css')}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%20%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%23edeef0%27%2F%3E%20%3Crect%20x%3D%2722%27%20y%3D%2722%27%20width%3D%27468%27%20height%3D%27468%27%20rx%3D%2718%27%20fill%3D%27none%27%20stroke%3D%27%23c0c4cb%27%20stroke-width%3D%2711%27%2F%3E%20%3Cg%20stroke%3D%27%238b919b%27%20stroke-linecap%3D%27butt%27%20fill%3D%27none%27%3E%20%3Cpath%20d%3D%27M152%20128%20L152%20368%20L392%20368%27%20stroke-width%3D%2720%27%2F%3E%20%3Cg%20stroke-width%3D%2718%27%3E%20%3Cpath%20d%3D%27M120%20168%20H152%20M120%20248%20H152%20M120%20328%20H152%27%2F%3E%20%3Cpath%20d%3D%27M216%20400%20V368%20M288%20400%20V368%20M360%20400%20V368%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27butt%27%3E%20%3Cpath%20d%3D%27M152%20368%20L378%20146%27%20stroke%3D%27%23a81e27%27%20stroke-width%3D%2744%27%2F%3E%20%3Cpath%20d%3D%27M152%20256%20L378%20208%27%20stroke%3D%27%230b5137%27%20stroke-width%3D%2744%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
@@ -187,7 +196,7 @@ function elsewhere(e) {
   if (alts.length < 2) return '';
   const cells = alts.map((a) => {
     const link = providerLink(a.provider, a.url);
-    return `<li><a href="${esc(link.url)}" rel="sponsored nofollow">${esc(a.provider)}</a>
+    return `<li><a href="${esc(link.url)}" rel="${relFor(link)}">${esc(a.provider)}</a>
       <span class="amt-inline">${money(a.monthly_usd)}</span>
       <span class="note">${esc(a.name)}${a.chosen ? ' · used above' : ''}${link.benefit ? ` · ${esc(link.benefit)}` : ''}</span></li>`;
   }).join('');
@@ -219,7 +228,7 @@ function managedBlock(e) {
     <tr><td>${esc(m.provider)} ${esc(m.app)}<div class="note">their published minimum for this app</div></td><td class="amt">${money(m.monthly_usd)}</td></tr>
     <tr><td>Your time<div class="note">nothing per month; they patch it and back it up</div></td><td class="amt">${money(0)}</td></tr>
     <tr class="total"><td>Every month</td><td class="amt">${money(r.alternative.monthly)}</td></tr>
-    <tr><td style="padding-top:.9rem">Migration, once<div class="note">${m.migration_hours} hours — half our estimate for the self-hosted route, since there is no server to build</div></td><td class="amt" style="padding-top:.9rem">${money(r.alternative.one_time)}</td></tr>
+    <tr><td style="padding-top:.9rem">Migration, once<div class="note">${m.migration_hours} hours — our estimate for the managed route, since there is no server to build</div></td><td class="amt" style="padding-top:.9rem">${money(r.alternative.one_time)}</td></tr>
     <tr class="grand"><td>After ${r.inputs.horizon_months / 12} years, against ${esc(inc)}</td><td class="amt ${r.savings.at_horizon < 0 ? 'neg' : 'pos'}">${signed(r.savings.at_horizon)}</td></tr>
   </table>
 
@@ -242,7 +251,7 @@ function statementRows(e) {
 
   const hostLink = providerLink(alt.box.provider, alt.box.url);
   const altRows = [
-    `<tr><td><a href="${esc(hostLink.url)}" rel="sponsored nofollow">${esc(alt.box.provider)} ${esc(alt.box.name)}</a><div class="note">${alt.box.vcpu} vCPU · ${alt.box.ram_gb} GB RAM · ${alt.box.disk_gb} GB disk${alt.box.bandwidth_tb ? ` · ${alt.box.bandwidth_tb} TB transfer` : ''}${hostLink.benefit ? ` · <b>${esc(hostLink.benefit)}</b> via our referral link` : ''}</div></td><td class="amt">${money(alt.box.monthly_usd)}</td></tr>`,
+    `<tr><td><a href="${esc(hostLink.url)}" rel="${relFor(hostLink)}">${esc(alt.box.provider)} ${esc(alt.box.name)}</a><div class="note">${alt.box.vcpu} vCPU · ${alt.box.ram_gb} GB RAM · ${alt.box.disk_gb} GB disk${alt.box.bandwidth_tb ? ` · ${alt.box.bandwidth_tb} TB transfer` : ''}${hostLink.benefit ? ` · <b>${esc(hostLink.benefit)}</b> via our referral link` : ''}</div></td><td class="amt">${money(alt.box.monthly_usd)}</td></tr>`,
   ];
   if (alt.storage) {
     altRows.push(`<tr><td>${esc(alt.storage.name)} backup<div class="note">${alt.storage.gb} GB at ${money(alt.storage.usd_per_gb_month, 5)}/GB/month</div></td><td class="amt">${money(alt.storage.monthly_usd)}</td></tr>`);
@@ -256,8 +265,12 @@ function provenanceTable(e) {
   const rows = [];
   rows.push(`<tr><td><a href="${esc(e.incumbent.source_url)}" rel="nofollow">${esc(e.incumbent.vendor)} pricing page</a></td><td>${niceDate(e.incumbent.verified_at)}</td></tr>`);
   const host = providerLink(e.alternative.box.provider, e.alternative.box.url);
-  rows.push(`<tr><td><a href="${esc(host.url)}" rel="sponsored nofollow">${esc(e.alternative.box.provider)} plan catalogue</a>${host.affiliate ? ' <span class="aff">affiliate link</span>' : ''}</td><td>${niceDate(e.alternative.box.verified_at)}</td></tr>`);
-  if (e.alternative.storage) rows.push(`<tr><td><a href="${esc(e.alternative.storage.pricing_url)}" rel="sponsored nofollow">${esc(e.alternative.storage.name)} pricing</a></td><td>${niceDate(e.alternative.storage.verified_at)}</td></tr>`);
+  rows.push(`<tr><td><a href="${esc(host.url)}" rel="${relFor(host)}">${esc(e.alternative.box.provider)} plan catalogue</a>${host.affiliate ? ' <span class="aff">affiliate link</span>' : ''}</td><td>${niceDate(e.alternative.box.verified_at)}</td></tr>`);
+  if (e.alternative.storage) {
+    const storage = e.alternative.storage;
+    const storageLink = providerLink(storage.provider || storage.name, storage.pricing_url);
+    rows.push(`<tr><td><a href="${esc(storageLink.url)}" rel="${relFor(storageLink)}">${esc(storage.name)} pricing</a>${storageLink.affiliate ? ' <span class="aff">affiliate link</span>' : ''}</td><td>${niceDate(storage.verified_at)}</td></tr>`);
+  }
   if (e.alternative.project) rows.push(`<tr><td><a href="${esc(e.alternative.project.url)}">${esc(e.alternative.project.full_name)} activity</a></td><td>${niceDate(e.alternative.project.verified_at)}</td></tr>`);
   return rows.join('\n');
 }
@@ -298,6 +311,11 @@ function escapePage(e, siteUrl) {
   const perMonth = (amount, period) => (period === 'year' ? amount / 12 : amount);
   const incMonthlyUnit = perMonth(e.incumbent.amount, e.incumbent.period);
 
+  // The advertised crossover must be reachable with the reader's own control.
+  // A fixed $250 ceiling hides the answer on comparisons whose crossover is higher.
+  const crossoverRate = r.break_even_hourly_rate;
+  const rateMax = linear.rateCeiling(crossoverRate);
+
   const model = {
     alternative_short: esc(altShort),
     incumbent_short: esc(`${e.incumbent.vendor} ${e.incumbent.plan}`),
@@ -319,6 +337,12 @@ function escapePage(e, siteUrl) {
     },
   };
 
+  // Include a useful team-size range too, without making ordinary pages unwieldy.
+  const seatThreshold = e.incumbent.per_seat
+    ? Math.max(linear.breakEvenSeats(model, 50, 500) || 0, linear.breakEvenSeats(model, rateMax, 500) || 0)
+    : 0;
+  const seatMax = Math.max(60, r.inputs.seats + 10, seatThreshold ? seatThreshold + 10 : 60);
+
   const pj = e.alternative.project;
   const svg = chart.svg(e.curve, { breakEven: r.break_even_month, alt: `Cumulative cost of ${e.incumbent.vendor} ${e.incumbent.plan} against ${altShort} over ${r.inputs.horizon_months} months` });
 
@@ -326,14 +350,15 @@ function escapePage(e, siteUrl) {
 <article class="standfirst">
   <h1 class="route"><b>${esc(e.incumbent.vendor)} ${esc(e.incumbent.plan)}</b>${e.incumbent.per_seat ? `, <span id="route-seats">${plural(r.inputs.seats, 'seat', 'seats')}</span>` : ''} &rarr; <b>${esc(altShort)}</b>, self-hosted</h1>
 
-  <p class="verdict-line v-${r.verdict}" id="verdict">${VERDICT_SENTENCE[r.verdict](esc(altShort), r.savings.at_horizon, yrs)}</p>
+  <p class="verdict-line v-${r.verdict}" id="verdict" aria-live="polite">${VERDICT_SENTENCE[r.verdict](esc(altShort), r.savings.at_horizon, yrs)}</p>
 
   <p class="muted" id="crossover-lede" style="margin:1.4rem 0 0">${esc(x.lede || 'At the team size below, this comparison turns on cash rather than time.')}</p>
-  <span class="crossover" id="crossover-figure">${x.headline !== null ? `${money(x.headline, 2)}<span class="per">/hr</span>` : '—'}</span>
+  <span class="crossover" id="crossover-figure" aria-live="polite">${x.headline !== null ? `${money(x.headline, 2)}<span class="per">/hr</span>` : '—'}</span>
   <p class="crossover-note measure" id="crossover-note">${x.note}</p>
 
   ${e.managed && e.result.verdict === 'stay' && e.managed.result.verdict !== 'stay' ? `<p class="flag">Running it yourself is not worth your hours — but <a href="#managed">paying ${esc(e.managed.provider)} ${money(e.managed.monthly_usd)} a month to run it</a> is. The arithmetic below is for doing it yourself.</p>` : ''}
   ${e.incumbent.needs_reverification ? `<p class="flag">${esc(e.incumbent.vendor)} appears to have changed this price since we last verified it. The figure below is the last one we confirmed by hand, dated ${niceDate(e.incumbent.verified_at)}. We are re-checking it.</p>` : ''}
+  ${e.alternative.storage?.needs_reverification ? `<p class="flag">${esc(e.alternative.storage.name)} pricing needs re-verification. ${esc(e.alternative.storage.check?.reason || 'The stored rate has not been confirmed against the current page.')} The last confirmed rate is dated ${niceDate(e.alternative.storage.verified_at)}.</p>` : ''}
   ${pj && pj.health === 'slowing' ? `<p class="flag">${esc(pj.full_name)} has been quiet for ${pj.days_since_push} days. Still maintained, but worth a look at the repository before you commit to it.</p>` : ''}
 
   <div class="rate">
@@ -341,16 +366,16 @@ function escapePage(e, siteUrl) {
       <label for="rate">What is an hour of your time worth?</label>
       <output id="rate-out" for="rate">$50/hr</output>
     </div>
-    <input type="range" id="rate" min="0" max="250" step="5" value="50" aria-label="Your hourly rate in dollars">
-    <div class="rate-scale"><span>$0</span><span>$125</span><span>$250</span></div>
+    <input type="range" id="rate" min="0" max="${rateMax}" step="5" value="50" aria-label="Your hourly rate in dollars">
+    <div class="rate-scale"><span>$0</span><span id="rate-mid">${money(rateMax / 2, 0)}</span><span id="rate-max">${money(rateMax, 0)}</span></div>
 
     ${e.incumbent.per_seat ? `
     <div class="rate-top" style="margin-top:1.4rem">
       <label for="seats">How many people?</label>
       <output id="seats-out" for="seats">${r.inputs.seats}</output>
     </div>
-    <input type="range" id="seats" min="1" max="60" step="1" value="${r.inputs.seats}" aria-label="Number of seats">
-    <div class="rate-scale"><span>1</span><span>30</span><span>60</span></div>` : `
+    <input type="range" id="seats" min="1" max="${seatMax}" step="1" value="${r.inputs.seats}" aria-label="Number of seats">
+    <div class="rate-scale"><span>1</span><span>${Math.floor(seatMax / 2)}</span><span>${seatMax}</span></div>` : `
     <p class="small muted" style="margin:1.1rem 0 0">${esc(e.incumbent.vendor)} ${esc(e.incumbent.plan)} is billed flat rather than per seat, so team size does not change this comparison.</p>`}
 
     <p class="small muted" style="margin:.9rem 0 0">Every figure on this page updates as you move these. Most comparisons of this kind quietly assume your time is free and your team never changes size.</p>
@@ -990,11 +1015,15 @@ function main() {
   const index = readJson(p('data', 'build', 'index.json'));
   if (!index) { console.error('FATAL: no data/build/index.json. Run `npm run build:data` first.'); process.exit(1); }
 
-  const escapes = listJson(p('data', 'build', 'escapes')).map((f) => readJson(f)).filter(Boolean);
+  const publishedSlugs = new Set(index.escapes.map((e) => e.slug));
+  const escapes = listJson(p('data', 'build', 'escapes'))
+    .map((f) => readJson(f))
+    .filter((e) => e && publishedSlugs.has(e.slug));
   if (!escapes.length) { console.error('FATAL: no built escapes to publish.'); process.exit(1); }
 
   fs.rmSync(DIST, { recursive: true, force: true });
   copyDir(path.join(__dirname, 'assets'), path.join(DIST, 'assets'));
+  fs.copyFileSync(p('brand', 'banner-2048x1152.png'), path.join(DIST, 'assets', 'banner-2048x1152.png'));
 
   // Root-level files that must survive a rebuild and keep their exact path —
   // search-engine verification tokens and the like. dist/ is cleared on every

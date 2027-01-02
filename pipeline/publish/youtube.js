@@ -17,7 +17,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { readJson, writeJson, p } = require('../lib/store.js');
+const { readJson, writeJson, listJson, p } = require('../lib/store.js');
 
 const STATE = p('data', 'sources', 'published-videos.json');
 const VIDEO_DIR = p('video', 'out');
@@ -42,13 +42,28 @@ function buildMetadata(e) {
     ? `${inc} is ${money(r.incumbent.annual)}/yr. Self-hosting ${alt} costs more.`
     : `${inc} is ${money(r.incumbent.annual)}/yr. ${alt} is ${money(r.alternative.annual)}.`;
 
+  const years = r.inputs.horizon_months / 12;
+  const horizon = years === 3 ? 'three years' : `${years} years`;
   const verdictLine = r.verdict === 'stay'
-    ? `Our verdict: keep paying. Running ${alt} yourself costs ${money(Math.abs(r.savings.at_horizon))} MORE over three years once your hours are counted.`
-    : `Our verdict: worth leaving — it saves ${money(r.savings.at_horizon)} over three years, and breaks even in month ${r.break_even_month}.`;
+    ? `Our verdict: keep paying. Running ${alt} yourself costs ${money(Math.abs(r.savings.at_horizon))} MORE over ${horizon} once your hours are counted.`
+    : r.verdict === 'marginal'
+      ? `Our verdict: barely worth it — it saves ${money(r.savings.at_horizon)} over ${horizon} once your hours are counted.`
+      : `Our verdict: worth leaving — it saves ${money(r.savings.at_horizon)} over ${horizon}, and breaks even in month ${r.break_even_month}.`;
 
   const crossLine = (x === null || x < 0)
     ? `There is no hourly rate at which this one pays off.`
     : `It only pays off if an hour of your time is worth less than ${money(x, 2)}.`;
+
+  const index = readJson(p('data', 'build', 'index.json'), {});
+  const total = index.counts?.published || 0;
+  const countLine = total
+    ? `All ${total} comparisons, and the open data behind them: ${SITE}`
+    : `Open data behind the comparisons: ${SITE}`;
+  const programs = readJson(p('data', 'affiliates.json'), { programs: [] }).programs || [];
+  const hostingProgram = programs.find((a) => a.status === 'active' && a.url && a.provider === e.alternative.box.provider);
+  const hostingLine = hostingProgram
+    ? `Hosting: ${e.alternative.box.provider} (our referral link${hostingProgram.reader_benefit ? ` — ${hostingProgram.reader_benefit}` : ''}): ${hostingProgram.url}`
+    : undefined;
 
   const description = [
     `${inc}${e.incumbent.per_seat ? `, ${seats} seats` : ''}: ${money(r.incumbent.annual)} a year.`,
@@ -64,8 +79,9 @@ function buildMetadata(e) {
     `${SITE}/e/${e.slug}/`,
     ``,
     `Every price is verified against the vendor's own page and dated. ${e.incumbent.vendor} price confirmed ${e.incumbent.verified_at}. Hosting from ${e.alternative.box.provider}'s live catalogue.`,
+    hostingLine,
     ``,
-    `All 30 comparisons, and the open data behind them: ${SITE}`,
+    countLine,
     ``,
     `Some hosting links on the site are referral links. They never affect which provider is recommended — that is chosen on price alone.`,
   ].filter((l) => l !== undefined).join('\n');
@@ -75,6 +91,7 @@ function buildMetadata(e) {
     `${e.incumbent.vendor.toLowerCase()} alternative`, 'open source', 'cost comparison',
     'total cost of ownership', e.category,
   ].filter(Boolean).slice(0, 12);
+  while (tags.length > 1 && tags.join(',').length > 500) tags.pop();
 
   return {
     snippet: {
@@ -102,15 +119,42 @@ function buildMetadata(e) {
  * failure as publishing an unverified price — except it is on YouTube forever
  * and cannot be quietly corrected.
  */
-function videoMatchesData(e) {
-  const html = path.join(VIDEO_DIR, e.slug, 'index.html');
-  if (!fs.existsSync(html)) return { ok: false, why: 'the composition it was rendered from is gone' };
-  const src = fs.readFileSync(html, 'utf8');
+function videoMatchesData(e, {
+  htmlPath = path.join(VIDEO_DIR, e.slug, 'index.html'),
+  mp4Path = path.join(VIDEO_DIR, `${e.slug}.mp4`),
+  licencePath = p('video', 'assets', 'bgm', 'LICENCE.json'),
+} = {}) {
+  if (!fs.existsSync(htmlPath)) return { ok: false, why: 'the composition it was rendered from is gone' };
+  if (!fs.existsSync(mp4Path)) return { ok: false, why: 'the rendered MP4 is gone' };
+
+  // Generating HTML without rendering the MP4 must never make a stale video look
+  // fresh. The render step writes the MP4 after the composition, so this is a
+  // cheap guard against exactly that failure mode.
+  if (fs.statSync(mp4Path).mtimeMs < fs.statSync(htmlPath).mtimeMs) {
+    return { ok: false, why: 'the MP4 is older than its composition; re-render it' };
+  }
+
+  const src = fs.readFileSync(htmlPath, 'utf8');
+  const licence = readJson(licencePath, {});
+  if (!licence.verified_at || licence.blocks_public_release || String(licence.licence || '').toUpperCase() === 'UNCONFIRMED') {
+    return { ok: false, why: 'the music licence is unconfirmed; confirm video/assets/bgm/LICENCE.json before publishing' };
+  }
+
   const money0 = (n) => '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+  const money2 = (n) => '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const checks = [
     ['the subscription cost', money0(e.result.incumbent.annual)],
-    ['the self-hosted cost', money0(e.result.alternative.cash_monthly * 12)],
+    ['the self-hosted cash cost', money0(e.result.alternative.cash_monthly * 12)],
+    ['the monthly total', money2(e.result.alternative.monthly)],
   ];
+  if (e.result.break_even_hourly_rate !== null && e.result.break_even_hourly_rate > 0) {
+    checks.push(['the break-even hourly rate', money2(e.result.break_even_hourly_rate)]);
+  }
+  const verdictWord = e.result.verdict === 'switch' ? 'Leave it.' : e.result.verdict === 'stay' ? 'Keep paying.' : 'Barely worth it.';
+  checks.push(['the verdict', verdictWord]);
+  const index = readJson(p('data', 'build', 'index.json'), {});
+  if (index.counts?.published) checks.push(['the comparison count', `${index.counts.published} of these`]);
+
   for (const [what, want] of checks) {
     if (!src.includes(want)) return { ok: false, why: `${what} has changed to ${want} since it was rendered` };
   }
@@ -120,8 +164,8 @@ function videoMatchesData(e) {
 function candidates() {
   const published = readJson(STATE, { videos: {} }).videos || {};
   const out = [];
-  for (const f of fs.readdirSync(p('data', 'build', 'escapes'))) {
-    const e = readJson(p('data', 'build', 'escapes', f));
+  for (const f of listJson(p('data', 'build', 'escapes'))) {
+    const e = readJson(f);
     if (!e) continue;
     const mp4 = path.join(VIDEO_DIR, `${e.slug}.mp4`);
     if (!fs.existsSync(mp4)) continue;
@@ -147,7 +191,7 @@ async function accessToken() {
     body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: 'refresh_token' }),
   });
   const j = await r.json();
-  if (!j.access_token) throw new Error(`token refresh failed: ${JSON.stringify(j)}`);
+  if (!r.ok || !j.access_token) throw new Error(`token refresh failed: ${r.status} ${j.error || 'no access token'}`);
   return j.access_token;
 }
 
@@ -174,7 +218,7 @@ async function upload(mp4, metadata) {
 
   const put = await fetch(location, {
     method: 'PUT',
-    headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(body.length) },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'video/mp4', 'Content-Length': String(body.length) },
     body,
   });
   if (!put.ok) throw new Error(`upload failed: ${put.status} ${await put.text()}`);
@@ -193,17 +237,28 @@ async function main() {
   if (!all.length) { console.error('nothing to publish: no rendered video matches a fresh comparison'); process.exit(1); }
 
   let picks;
+  let attempted = false;
+  let failed = false;
   if (slug) picks = all.filter((c) => c.e.slug === slug);
   else if (next) picks = all.filter((c) => !c.alreadyPublished && !c.blocked).slice(0, 1);
   else picks = all.slice(0, dry ? 3 : 0);
 
-  if (!picks.length) { console.log('nothing to do — everything rendered has been published'); return; }
+  if (!picks.length) {
+    if (slug) {
+      console.log(`no publishable candidate named ${slug}`);
+      process.exitCode = 1;
+    } else if (next) {
+      console.log('nothing to do — everything rendered has been published or blocked');
+      if (!dry) process.exitCode = 1;
+    } else console.log('nothing uploaded — pass --next or a slug; use --dry-run to preview');
+    return;
+  }
 
   for (const { e, mp4, alreadyPublished, blocked } of picks) {
     if (blocked) {
       console.log(`\n── ${e.slug}  BLOCKED — ${blocked}`);
-      console.log('   re-render it before publishing: node video/build.js ' + e.slug + ' --render');
-      if (!dry) continue;
+      console.log('   resolve the reason above, then re-render if the composition changed');
+      if (!dry || slug) failed = true;
       continue;
     }
     const meta = buildMetadata(e);
@@ -218,6 +273,7 @@ async function main() {
     }
     if (alreadyPublished) { console.log(`${e.slug}: already published, skipping`); continue; }
 
+    attempted = true;
     console.log(`uploading ${e.slug} …`);
     const res = await upload(mp4, meta);
     const state = readJson(STATE, { videos: {} });
@@ -226,7 +282,10 @@ async function main() {
     writeJson(STATE, state);
     console.log(`  https://youtu.be/${res.id}  (${meta.status.privacyStatus})`);
   }
+  if (failed || (!dry && (slug || next) && !attempted && !picks.some((c) => c.alreadyPublished))) {
+    process.exitCode = 1;
+  }
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { buildMetadata, candidates };
+module.exports = { buildMetadata, candidates, videoMatchesData, upload };

@@ -4,17 +4,18 @@
   "options": [
     {
       "id": "backblaze-b2",
+      "provider": "Backblaze",
       "name": "Backblaze B2",
       "usd_per_gb_month": 0.00695,
       "egress": "free up to 3x stored volume per month, then $0.01/GB",
       "pricing_url": "https://www.backblaze.com/cloud-storage/pricing",
       "quote": "the amount of data stored per byte-hour over the last month at a rate of $6.95/TB/30-day",
       "verified_at": "2026-09-03",
-      "verified_by": "human",
-      "affiliate": true
+      "verified_by": "human"
     },
     {
       "id": "cloudflare-r2",
+      "provider": "Cloudflare",
       "name": "Cloudflare R2",
       "usd_per_gb_month": 0.015,
       "egress": "free",
@@ -22,7 +23,18 @@
       "quote": "Standard storage ... Storage $0.015 / GB-month",
       "verified_at": "2026-09-03",
       "verified_by": "human",
-      "affiliate": false
+      "needs_reverification": true,
+      "check": {
+        "agreement": "drift",
+        "at": "2027-01-02",
+        "reason": "Cloudflare lists $0.0185/GB-month for new pay-as-you-go subscriptions from 2027-01-01; the stored $0.015 rate remains for existing subscriptions until 2027-03-15. A human must choose the rate and audience wording.",
+        "observed": {
+          "amount": 0.0185,
+          "period": "month",
+          "per_seat": false
+        },
+        "source_quote": "R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month"
+      }
     }
   ],
   "default": "backblaze-b2"

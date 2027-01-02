@@ -61,6 +61,16 @@
 
     // The crossover moves with team size, so the headline figure must too.
     var x = window.ExitCost.crossover(M.model, seats);
+
+    // Changing seats changes the crossover. Expand the rate range when needed
+    // so the headline never asks for a value the reader cannot select.
+    var nextMax = window.ExitCost.rateCeiling(x, +slider.value);
+    if (+slider.max !== nextMax) {
+      slider.max = nextMax;
+      set('rate-mid', money(nextMax / 2, 0));
+      set('rate-max', money(nextMax, 0));
+    }
+
     var big = document.getElementById('crossover-figure');
     if (big) {
       if (x === null || x < 0) {

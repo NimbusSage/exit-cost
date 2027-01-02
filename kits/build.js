@@ -520,7 +520,7 @@ with a passphrase I no longer had".
 4. Starts a **throwaway** Postgres container, entirely separate from your stack
 5. Replays the dump with \`--exit-on-error\`, so a partial restore counts as a failure
 6. Runs assertions against the restored data:
-${s.restore_assertions.map((a) => `   - ${a.label} (at least ${a.min})`).join('\n')}
+${s.restore_assertions.map((a) => `   - ${a.label} (${a.compare_live ? 'matches the live database' : `at least ${a.min}`})`).join('\n')}
 7. Destroys the container and exits non-zero if anything failed
 
 The drill reads your live database to compare row counts against the restored

@@ -21,7 +21,8 @@ const { readJson, listJson, p } = require('../pipeline/lib/store.js');
 const chart = require('../site/assets/chart.js');
 
 const OUT = path.join(__dirname, 'out');
-const BGM_SRC = path.join(__dirname, 'assets', 'bgm', 'bed.mp3');
+const DEFAULT_BGM_SRC = path.join(__dirname, 'assets', 'bgm', 'bed.mp3');
+const bgmSource = () => process.env.EXITCOST_BGM_FILE || DEFAULT_BGM_SRC;
 const SITE_URL = (process.env.SITE_URL || 'nimbussage.github.io/exit-cost').replace(/^https?:\/\//, '');
 let TOTAL_ESCAPES = 20;
 
@@ -93,9 +94,8 @@ function chartSvg(e) {
   return parts.join('');
 }
 
-const BGM = fs.existsSync(BGM_SRC);
-
 function composition(e) {
+  const hasBgm = fs.existsSync(bgmSource());
   const r = e.result;
   const altShort = e.alternative.name.replace(/ \(self-hosted\)$/, '');
   const inc = `${e.incumbent.vendor} ${e.incumbent.plan}`;
@@ -158,7 +158,7 @@ function composition(e) {
 <body>
 <div id="root" data-composition-id="short" data-width="${W}" data-height="${H}" data-duration="${DUR}" data-fps="${FPS}">
   <div class="bg"></div>
-${BGM ? `
+${hasBgm ? `
   <!-- Music bed. A direct child of the composition root: the runtime only drives
        media that sits here, and anything nested renders silent. -->
   <audio id="bgm" src="assets/bgm/bed.mp3" data-start="0" data-duration="${DUR}" data-track-index="0" data-volume="1"></audio>` : ''}
@@ -271,6 +271,8 @@ function main() {
   if (!escapes.length) { console.error('no escapes to build — run pipeline/render/build.js first'); process.exit(1); }
   const index = readJson(p('data', 'build', 'index.json'));
   if (index?.counts?.published) TOTAL_ESCAPES = index.counts.published;
+  const bgm = bgmSource();
+  if (!fs.existsSync(bgm)) console.warn(`music bed not found at ${bgm}; compositions will be silent`);
 
   fs.mkdirSync(OUT, { recursive: true });
   const made = [];
@@ -278,6 +280,11 @@ function main() {
     const dir = path.join(OUT, e.slug);
     fs.mkdirSync(dir, { recursive: true });
     copyDir(path.join(__dirname, 'assets'), path.join(dir, 'assets'));
+    if (fs.existsSync(bgm)) {
+      const bgmDir = path.join(dir, 'assets', 'bgm');
+      fs.mkdirSync(bgmDir, { recursive: true });
+      fs.copyFileSync(bgm, path.join(bgmDir, 'bed.mp3'));
+    }
     fs.writeFileSync(path.join(dir, 'index.html'), composition(e), 'utf8');
     made.push({ slug: e.slug, dir });
   }

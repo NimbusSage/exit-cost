@@ -134,5 +134,14 @@
     return out;
   }
 
-  return { at: at, crossover: crossover, breakEvenSeats: breakEvenSeats, curve: curve };
+  /** Keep the rate control above both the current selection and the crossover. */
+  function rateCeiling(crossover, current = 250) {
+    var base = Number.isFinite(current) ? current : 250;
+    var required = Number.isFinite(crossover) && crossover > 0
+      ? Math.ceil((crossover * 1.2) / 5) * 5
+      : 250;
+    return Math.max(250, base, required);
+  }
+
+  return { at: at, crossover: crossover, breakEvenSeats: breakEvenSeats, curve: curve, rateCeiling: rateCeiling };
 });

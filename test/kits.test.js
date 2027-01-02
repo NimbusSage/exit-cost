@@ -130,6 +130,8 @@ for (const s of specs) {
     assert.match(r, /does not do/i, 'the honest-limits section is missing');
     assert.match(r, /one server/i);
     assert.match(r, /restore drill/i);
+    assert.doesNotMatch(r, /at least undefined/, 'live-data assertions must not render a missing minimum');
+    assert.match(r, /matches the live database/, 'live-data assertions need accurate README wording');
   });
 
   test(`${s.id}: shellcheck passes on every script`, () => {

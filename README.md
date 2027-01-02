@@ -96,6 +96,14 @@ caught a real bug in the server model.
   requirements, and a test asserts the published numbers are identical with and without one.
 - If every comparison says switch, the build fails.
 
+## Videos and owner setup
+
+The short generator and uploader are available through `npm run video`,
+`npm run video:render`, and `npm run publish:youtube`. Video publishing is
+manual and unlisted by default; there is no scheduled upload yet. See
+[SETUP.md](SETUP.md) for the OAuth, music-licence, publish-ledger, and earnings
+checklist.
+
 ## Licence
 
 Code MIT. Data CC BY 4.0. Not affiliated with any vendor compared here; some outbound hosting links

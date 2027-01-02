@@ -1,0 +1,78 @@
+name: Render and publish one short
+
+# Deliberately manual: a nightly site refresh must never upload a video.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Comparison slug, for example notion-to-outline
+        required: true
+        type: string
+      publish:
+        description: Upload as unlisted; leave off for a render and dry run only
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  # Share the publisher lock with the nightly site workflow before ledger pushes.
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Test
+        run: npm test
+
+      - name: Build and verify data
+        run: |
+          node pipeline/render/build.js
+          node ops/verify.js
+
+      - name: Render selected short
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: node video/build.js "$SLUG" --render
+
+      - name: Preview upload
+        if: ${{ inputs.publish == false }}
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: node pipeline/publish/youtube.js --dry-run "$SLUG"
+
+      - name: Upload unlisted
+        if: ${{ inputs.publish }}
+        env:
+          SLUG: ${{ inputs.slug }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          # Never inherit a public privacy setting from the environment.
+          YOUTUBE_PRIVACY: unlisted
+        run: node pipeline/publish/youtube.js "$SLUG"
+
+      - name: Record published video
+        if: ${{ inputs.publish }}
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          git pull --rebase origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sources/published-videos.json
+          if git diff --cached --quiet; then
+            echo "publish ledger unchanged"
+          else
+            git commit -m "chore(video): record $SLUG upload"
+            git push
+          fi

@@ -8,20 +8,23 @@ const { cheapestMeeting } = require('../pipeline/collect/merge.js');
 const os = require('node:os');
 
 const ROOT = path.resolve(__dirname, '..');
-// Its own output directory: this file mutates data/affiliates.json and rebuilds,
-// and test files run in parallel, so it must not share site/dist with anything.
-const DIST = fs.mkdtempSync(path.join(os.tmpdir(), 'exitcost-aff-'));
-const AFF = path.join(ROOT, 'data', 'affiliates.json');
+// Its own output directory and affiliate fixture: test files run in parallel,
+// so this file must not share either with the other site-building tests.
+const WORK = fs.mkdtempSync(path.join(os.tmpdir(), 'exitcost-aff-'));
+const DIST = path.join(WORK, 'dist');
+// Use an isolated fixture beside (not inside) dist, which the generator clears.
+const AFF = path.join(WORK, 'affiliates.json');
 const NODE = process.execPath;
 
-const original = fs.readFileSync(AFF, 'utf8');
+const original = fs.readFileSync(path.join(ROOT, 'data', 'affiliates.json'), 'utf8');
+fs.writeFileSync(AFF, original);
 const vps = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'sources', 'vps.json'), 'utf8'));
 
 function rebuild() {
   execFileSync(NODE, [path.join(ROOT, 'pipeline', 'render', 'build.js')],
     { env: { ...process.env, EXITCOST_NOW: vps.fetched_at }, stdio: 'ignore' });
   execFileSync(NODE, [path.join(ROOT, 'site', 'build.js')],
-    { env: { ...process.env, SITE_URL: 'https://exitcost.dev', EXITCOST_DIST: DIST }, stdio: 'ignore' });
+    { env: { ...process.env, SITE_URL: 'https://exitcost.dev', EXITCOST_DIST: DIST, EXITCOST_AFFILIATES_FILE: AFF }, stdio: 'ignore' });
 }
 const page = (slug) => fs.readFileSync(path.join(DIST, 'e', slug, 'index.html'), 'utf8');
 

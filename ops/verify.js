@@ -79,6 +79,26 @@ check('no comparison recommends unmaintained software', () => {
   return 'all upstreams active';
 });
 
+check('storage prices are current or visibly flagged', () => {
+  const used = new Map();
+  for (const f of listJson(p('data', 'build', 'escapes'))) {
+    const e = readJson(f);
+    const storage = e.alternative?.storage;
+    if (storage) used.set(storage.id || storage.name, storage);
+  }
+  const warnings = [];
+  for (const storage of used.values()) {
+    if (storage.needs_reverification) {
+      warnings.push(`${storage.name}: re-verification needed`);
+      continue;
+    }
+    const a = assess(storage.verified_at, 'storage');
+    if (a.state === 'stale' || a.state === 'undated') throw new Error(`${storage.name} storage pricing is ${a.state}`);
+    if (a.state === 'aging') warnings.push(`${storage.name}: ${a.age_days}d old`);
+  }
+  return warnings.length ? `WARN ${warnings.join('; ')}` : 'all fresh';
+});
+
 check('hosting prices were refreshed recently', () => {
   const vps = readJson(p('data', 'sources', 'vps.json'));
   const live = Object.entries(vps.providers).filter(([, pr]) => pr.ok && pr.plans?.length);

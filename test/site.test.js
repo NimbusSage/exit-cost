@@ -169,6 +169,49 @@ test('a per-seat comparison ships a team-size control; a flat one explains why i
   assert.match(flat, /billed flat rather than per seat/, 'and must say why');
 });
 
+test('the controls can reach every advertised crossover and announce updates', () => {
+  const read = buildWith('https://exitcost.dev');
+  const index = JSON.parse(read('api/index.json'));
+  for (const row of index.escapes) {
+    const api = JSON.parse(read(`api/escapes/${row.slug}.json`));
+    const html = read(`e/${row.slug}/index.html`);
+    const max = Number(html.match(/id="rate"[^>]*max="(\d+)"/)?.[1]);
+    const crossover = api.result.break_even_hourly_rate;
+    assert.ok(max >= 250, `${row.slug}: the rate control lost its useful range`);
+    if (crossover !== null && crossover > 0) {
+      assert.ok(max >= crossover * 1.1, `${row.slug}: $${max} cannot reach the $${crossover} crossover`);
+    }
+    assert.match(html, /id="verdict"[^>]*aria-live="polite"/, `${row.slug}: verdict updates are not announced`);
+    assert.match(html, /id="crossover-figure"[^>]*aria-live="polite"/, `${row.slug}: crossover updates are not announced`);
+    if (html.includes('id="seats"')) {
+      const seatsMax = Number(html.match(/id="seats"[^>]*max="(\d+)"/)?.[1]);
+      assert.ok(seatsMax >= api.result.inputs.seats, `${row.slug}: the current team size is outside the control`);
+    }
+  }
+});
+
+test('social previews use the shipped banner and absolute page URLs', () => {
+  const read = buildWith('https://exitcost.dev');
+  for (const page of ['index.html', 'method/index.html', 'e/notion-to-outline/index.html']) {
+    const html = read(page);
+    assert.match(html, /property="og:url" content="https:\/\/exitcost\.dev\//);
+    assert.match(html, /property="og:image" content="https:\/\/exitcost\.dev\/assets\/banner-2048x1152\.png"/);
+    assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  }
+  assert.ok(fs.existsSync(path.join(DIST, 'assets', 'banner-2048x1152.png')));
+});
+
+test('only actual referral links are labelled sponsored', () => {
+  const read = buildWith('https://exitcost.dev');
+  const html = read('e/airtable-to-baserow/index.html');
+  const sponsored = [...html.matchAll(/<a href="([^"]+)" rel="sponsored nofollow">/g)].map((m) => m[1]);
+  assert.ok(sponsored.length > 0, 'the active Vultr program should still be disclosed');
+  for (const url of sponsored) assert.match(url, /vultr\.com\/\?ref=/, `unexpected sponsored URL: ${url}`);
+  assert.doesNotMatch(html, /linode\.com\/pricing\/" rel="sponsored/);
+  const api = JSON.parse(read('api/escapes/airtable-to-baserow.json'));
+  assert.equal(api.alternative.storage.affiliate, undefined, 'storage affiliation comes from affiliates.json, not a stale flag');
+});
+
 test('the page model carries the parts the browser needs to re-price by seats', () => {
   const read = buildWith('https://exitcost.dev');
   const m = JSON.parse(read('e/notion-to-outline/index.html')

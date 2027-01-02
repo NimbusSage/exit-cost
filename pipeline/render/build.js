@@ -7,6 +7,8 @@
  * disagree about a number.
  */
 
+const fs = require('node:fs');
+const path = require('node:path');
 const { readJson, writeJson, listJson, p } = require('../lib/store.js');
 const { flattenPlans } = require('../collect/merge.js');
 const { resolveAll } = require('../compute/resolve.js');
@@ -32,6 +34,19 @@ function loadEscapes() {
   return listJson(p('data', 'escapes')).map((f) => readJson(f)).filter(Boolean);
 }
 
+/** Remove generated pages for comparisons that are no longer publishable. */
+function pruneStaleEscapes(pages, dir = OUT('escapes')) {
+  if (!fs.existsSync(dir)) return [];
+  const keep = new Set(pages.map((r) => `${r.slug}.json`));
+  const removed = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.json') || keep.has(entry.name)) continue;
+    fs.rmSync(path.join(dir, entry.name));
+    removed.push(entry.name);
+  }
+  return removed.sort();
+}
+
 function main() {
   // EXITCOST_NOW pins the clock. Nightly runs leave it unset; tests set it to the
   // date the committed pricing was fetched, so they do not rot with the calendar.
@@ -45,6 +60,8 @@ function main() {
   }
 
   const { pages, blocked } = resolveAll(escapes, ctx);
+  const removed = pruneStaleEscapes(pages);
+  if (removed.length) console.log(`removed ${removed.length} stale generated escape(s): ${removed.join(', ')}`);
 
   const index = {
     generated_at: now.toISOString(),
@@ -77,4 +94,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { main, loadContext, loadEscapes };
+module.exports = { main, loadContext, loadEscapes, pruneStaleEscapes };

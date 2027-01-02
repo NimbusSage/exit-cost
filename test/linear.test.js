@@ -139,3 +139,10 @@ test('the curve starts at upfront and ends at the horizon total, at any team siz
     assert.equal(c[36].incumbent, Math.round((r.incumbent_monthly * 36) * 100) / 100);
   }
 });
+
+test('the rate ceiling includes the crossover and the current selection', () => {
+  assert.equal(linear.rateCeiling(396.6), 480);
+  assert.equal(linear.rateCeiling(22, 600), 600);
+  assert.equal(linear.rateCeiling(null), 250);
+  assert.ok(linear.rateCeiling(1000) >= 1100);
+});

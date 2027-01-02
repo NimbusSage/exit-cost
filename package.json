@@ -16,6 +16,7 @@
     "site": "node site/build.js",
     "video": "node video/build.js",
     "video:render": "node video/build.js --render",
+    "publish:youtube": "node pipeline/publish/youtube.js",
     "kits": "node kits/build.js --verify"
   }
 }
